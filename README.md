@@ -157,17 +157,36 @@ uv run mobeditor            # MCP endpoint: http://localhost:8000/mcp
 Claude and ChatGPT reach MCP servers over the internet, so the server needs a public HTTPS URL.
 
 <details open>
-<summary><b>Free: Hugging Face Spaces</b></summary>
+<summary><b>Free: run it on your own PC with a permanent link (Tailscale Funnel)</b></summary>
 
-1. Create a Space at [huggingface.co/new-space](https://huggingface.co/new-space) and choose **Docker → Blank**.
-2. In the Space's **Settings → Variables and secrets**, add a secret `MOBEDITOR_MCP_SECRET` (any long random text).
-3. In this GitHub repo's **Settings → Secrets and variables → Actions**, add the secret `HF_TOKEN` (a Hugging Face write token) and the variable `HF_SPACE` (e.g. `your-name/mobeditor`).
-4. Push to `main`. The [deploy workflow](.github/workflows/deploy-huggingface.yml) builds the Space.
-5. Your MCP URL is `https://<your-name>-mobeditor.hf.space/mcp/<secret>`.
+[Tailscale Funnel](https://tailscale.com/kb/1223/funnel) gives your computer a fixed public HTTPS
+address, free. MobEditor is reachable while the PC (or an old laptop you leave on) is running.
 
-Free Spaces sleep after about 48 h without use and wake on the next request. Their storage resets on
-restart, which is fine because uploads and renders are temporary. Check Hugging Face's current
-free-tier terms, which have been changing.
+1. Install Tailscale, sign in, and enable Funnel when it asks.
+2. Start MobEditor with a secret and your Funnel address:
+
+   ```bash
+   MOBEDITOR_MCP_SECRET=<long-random-text>    MOBEDITOR_PUBLIC_BASE_URL=https://<your-pc>.<your-tailnet>.ts.net    uv run mobeditor
+   ```
+3. Publish it: `tailscale funnel 8000`
+4. Your MCP URL is `https://<your-pc>.<your-tailnet>.ts.net/mcp/<secret>`.
+</details>
+
+<details>
+<summary><b>Free, always on: Oracle Cloud "Always Free" server</b></summary>
+
+Oracle's Always Free tier includes an ARM server (2 CPUs and 12 GB RAM as of 2026) that runs the
+Docker image below. Sign-up asks for a card for verification, and free servers are often "out of
+capacity" in busy regions, so you may need a few tries. Check Oracle's current limits.
+</details>
+
+<details>
+<summary><b>Paid: Hugging Face Spaces (PRO)</b></summary>
+
+Docker Spaces now need a Hugging Face PRO plan. With PRO, create a **Docker → Blank** Space, add
+the secret `MOBEDITOR_MCP_SECRET`, then add `HF_TOKEN` (secret) and `HF_SPACE` (variable,
+e.g. `your-name/mobeditor`) to this repo's Actions settings. The
+[deploy workflow](.github/workflows/deploy-huggingface.yml) then pushes every update to the Space.
 </details>
 
 <details>
