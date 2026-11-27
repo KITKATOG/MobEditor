@@ -1,0 +1,38 @@
+[project]
+name = "reelcraft"
+version = "0.1.0"
+description = "Remote MCP server that turns phone footage into professional edits"
+readme = "README.md"
+authors = [{ name = "ANAS B A" }]
+license = "MIT"
+keywords = ["mcp", "video-editing", "ffmpeg", "ai", "claude", "reels"]
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=2.3.0",
+    "numpy>=2.4.6",
+    "pydantic>=2.14.4",
+    "python-multipart>=0.0.34",
+    "uvicorn>=0.54.0",
+    "httpx>=0.28.1",
+]
+
+[project.optional-dependencies]
+# word-level transcription for captions and text-based cuts (MIT)
+transcribe = ["faster-whisper>=1.1"]
+# better beat tracking (ISC)
+analysis = ["librosa>=0.11"]
+# face detection for auto-reframing (Apache-2.0); uses OpenCV's bundled detector, no model download
+faces = ["opencv-python-headless>=4.10,<5"]
+
+[project.scripts]
+reelcraft = "reelcraft.server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.2.0",
+]
