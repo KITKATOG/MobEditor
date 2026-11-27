@@ -6,8 +6,8 @@ import json
 
 from starlette.testclient import TestClient
 
-from reelcraft.config import Settings
-from reelcraft.server import build_app
+from mobeditor.config import Settings
+from mobeditor.server import build_app
 
 MCP_HEADERS = {"accept": "application/json, text/event-stream", "content-type": "application/json"}
 
@@ -64,7 +64,7 @@ def test_mcp_endpoint_lists_tools(tmp_path):
             "capabilities": {},
             "clientInfo": {"name": "test", "version": "1"},
         }, 1)
-        assert init["result"]["serverInfo"]["name"] == "reelcraft"
+        assert init["result"]["serverInfo"]["name"] == "mobeditor"
         session = r.headers.get("mcp-session-id")
         c.post("/mcp", headers={**MCP_HEADERS, **({"mcp-session-id": session} if session else {})},
                json={"jsonrpc": "2.0", "method": "notifications/initialized"})
@@ -80,7 +80,7 @@ def test_mcp_endpoint_lists_tools(tmp_path):
 def test_review_tool_returns_image(tmp_path, media_dir):
     import asyncio
 
-    from reelcraft.server import build_server
+    from mobeditor.server import build_server
 
     mcp, editor = build_server(_settings(tmp_path))
     mid = editor.add_local_file(str(media_dir / "broll.mp4"))["media_id"]
@@ -97,7 +97,7 @@ def test_review_tool_returns_image(tmp_path, media_dir):
 def test_errors_reach_the_model(tmp_path):
     import asyncio
 
-    from reelcraft.server import build_server
+    from mobeditor.server import build_server
 
     mcp, _ = build_server(_settings(tmp_path))
     try:
@@ -109,7 +109,7 @@ def test_errors_reach_the_model(tmp_path):
 
 
 def test_purge_removes_old_files(tmp_path, media_dir):
-    from reelcraft.service import Editor
+    from mobeditor.service import Editor
 
     ed = Editor(_settings(tmp_path))
     mid = ed.add_local_file(str(media_dir / "music.wav"))["media_id"]

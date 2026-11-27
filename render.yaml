@@ -1,18 +1,20 @@
 # One-click deploy on Render (https://render.com/deploy). Needs a paid instance for the disk.
 services:
   - type: web
-    name: reelcraft
+    name: mobeditor
     runtime: docker
     plan: standard            # 2 GB RAM; Whisper + FFmpeg need more than the free tier
     healthCheckPath: /health
     disk:
-      name: reelcraft-data
+      name: mobeditor-data
       mountPath: /data
       sizeGB: 20
     envVars:
-      - key: REELCRAFT_MCP_SECRET
+      - key: PORT
+        value: "8000"
+      - key: MOBEDITOR_MCP_SECRET
         generateValue: true   # the MCP endpoint becomes /mcp/<this secret>
-      - key: REELCRAFT_WHISPER_MODEL
+      - key: MOBEDITOR_WHISPER_MODEL
         value: base
-      - key: REELCRAFT_RETENTION_HOURS
+      - key: MOBEDITOR_RETENTION_HOURS
         value: "48"

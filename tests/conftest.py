@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from reelcraft.config import Settings
-from reelcraft.service import Editor
+from mobeditor.config import Settings
+from mobeditor.service import Editor
 
 
 def ff(*args: str) -> None:

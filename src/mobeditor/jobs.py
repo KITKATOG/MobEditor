@@ -55,7 +55,7 @@ ProgressFn = Callable[[float, str], None]
 
 class JobManager:
     def __init__(self, workers: int = 2):
-        self._pool = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="reelcraft-job")
+        self._pool = ThreadPoolExecutor(max_workers=workers, thread_name_prefix="mobeditor-job")
         self._jobs: dict[str, Job] = {}
         self._lock = threading.Lock()
 

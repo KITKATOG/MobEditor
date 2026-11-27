@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from reelcraft.analysis import color
-from reelcraft.ffmpeg import probe
+from mobeditor.analysis import color
+from mobeditor.ffmpeg import probe
 from tests.conftest import ff
 
 SOURCES = ["testsrc", "smptebars", "rgbtestsrc", "testsrc2", "mandelbrot", "smptehdbars", "testsrc", "rgbtestsrc"]
@@ -111,7 +111,7 @@ def test_sections_vignette_fade_and_text(editor, media_dir, reference_video, tmp
         _wait(editor, j)
     sid = _wait(editor, editor.create_reference_style(rid, "sectioned"))["style_id"]
 
-    from reelcraft import reference
+    from mobeditor import reference
 
     prof = reference.load(editor.store, sid)
     modes = [s["mode"] for s in prof["sections"]]

@@ -127,7 +127,7 @@ def write_cube(path: Path, src: dict[str, Any], ref: dict[str, Any], *, strength
     b, gg, r = np.meshgrid(g, g, g, indexing="ij")
     rgb = np.stack([r, gg, b], axis=-1).reshape(-1, 3)
     out = lab_to_rgb(transfer(rgb_to_lab(rgb), src, ref, strength))
-    lines = ["TITLE \"reelcraft reference look\"", f"LUT_3D_SIZE {size}", "DOMAIN_MIN 0 0 0", "DOMAIN_MAX 1 1 1"]
+    lines = ["TITLE \"mobeditor reference look\"", f"LUT_3D_SIZE {size}", "DOMAIN_MIN 0 0 0", "DOMAIN_MAX 1 1 1"]
     lines += [f"{x:.5f} {y:.5f} {z:.5f}" for x, y, z in out]
     path.write_text("\n".join(lines) + "\n", "ascii")
     return path

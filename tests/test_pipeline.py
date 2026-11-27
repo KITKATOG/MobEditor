@@ -5,8 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from reelcraft import analysis
-from reelcraft.ffmpeg import probe
+from mobeditor import analysis
+from mobeditor.ffmpeg import probe
 
 
 def _add(editor, media_dir: Path, name: str) -> str:
@@ -120,8 +120,8 @@ def test_blur_pad_and_transitions_render(editor, media_dir):
 
 
 def test_overlapping_transitions_and_caption_timing(editor, media_dir):
-    from reelcraft.captions import remap_words
-    from reelcraft.edl import EDL
+    from mobeditor.captions import remap_words
+    from mobeditor.edl import EDL
 
     broll = _add(editor, media_dir, "broll.mp4")
     _analyze(editor, [broll])
@@ -151,7 +151,7 @@ def test_overlapping_transitions_and_caption_timing(editor, media_dir):
 def test_voice_cleanup_improves_snr(editor, tmp_path):
     import numpy as np
 
-    from reelcraft.ffmpeg import read_mono_pcm
+    from mobeditor.ffmpeg import read_mono_pcm
     from tests.conftest import ff
 
     src = tmp_path / "noisy.mp4"

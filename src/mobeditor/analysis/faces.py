@@ -1,7 +1,7 @@
 """Face positions over time, used to keep people in frame when reframing (e.g. 16:9 -> 9:16).
 
 Detector, best first:
-* YuNet (OpenCV, MIT) if ``REELCRAFT_YUNET_MODEL`` points at its .onnx file
+* YuNet (OpenCV, MIT) if ``MOBEDITOR_YUNET_MODEL`` points at its .onnx file
 * OpenCV's bundled Haar cascade (no download needed)
 Both come from the optional ``faces`` extra (opencv-python-headless).
 """
@@ -45,7 +45,7 @@ def _frames(ffmpeg: str, path: Path, size: tuple[int, int], fps: float):
 def _detector(w: int, h: int):
     import cv2  # type: ignore[import-not-found]
 
-    model = os.environ.get("REELCRAFT_YUNET_MODEL")
+    model = os.environ.get("MOBEDITOR_YUNET_MODEL")
     if model and Path(model).exists():
         det = cv2.FaceDetectorYN_create(model, "", (w, h), 0.7)
 

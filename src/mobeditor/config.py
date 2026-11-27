@@ -8,14 +8,16 @@ from pathlib import Path
 
 
 def _env(name: str, default: str) -> str:
-    return os.environ.get(f"REELCRAFT_{name}", default)
+    return os.environ.get(f"MOBEDITOR_{name}", default)
 
 
 def _public_url() -> str:
-    """Explicit setting first, then what common hosts provide (Render, Railway, Fly), then localhost."""
-    url = os.environ.get("REELCRAFT_PUBLIC_BASE_URL") or os.environ.get("RENDER_EXTERNAL_URL")
+    """Explicit setting first, then what common hosts provide (Render, Railway, Hugging Face, Fly), then localhost."""
+    url = os.environ.get("MOBEDITOR_PUBLIC_BASE_URL") or os.environ.get("RENDER_EXTERNAL_URL")
     if not url and os.environ.get("RAILWAY_PUBLIC_DOMAIN"):
         url = "https://" + os.environ["RAILWAY_PUBLIC_DOMAIN"]
+    if not url and os.environ.get("SPACE_HOST"):  # Hugging Face Spaces
+        url = "https://" + os.environ["SPACE_HOST"]
     if not url and os.environ.get("FLY_APP_NAME"):
         url = f"https://{os.environ['FLY_APP_NAME']}.fly.dev"
     return (url or "http://localhost:8000").rstrip("/")
@@ -27,7 +29,7 @@ class Settings:
     # Public URL users' phones reach this server at (used in upload/download links).
     public_base_url: str = field(default_factory=lambda: _public_url())
     host: str = field(default_factory=lambda: _env("HOST", "127.0.0.1"))
-    port: int = field(default_factory=lambda: int(os.environ.get("REELCRAFT_PORT") or os.environ.get("PORT") or 8000))
+    port: int = field(default_factory=lambda: int(os.environ.get("MOBEDITOR_PORT") or os.environ.get("PORT") or 8000))
     # Max upload size per file, in MB.
     max_upload_mb: int = field(default_factory=lambda: int(_env("MAX_UPLOAD_MB", "2048")))
     # Upload links expire after this many minutes.

@@ -1,5 +1,5 @@
 [project]
-name = "reelcraft"
+name = "mobeditor"
 version = "0.1.0"
 description = "Remote MCP server that turns phone footage into professional edits"
 readme = "README.md"
@@ -25,7 +25,7 @@ analysis = ["librosa>=0.11"]
 faces = ["opencv-python-headless>=4.10,<5"]
 
 [project.scripts]
-reelcraft = "reelcraft.server:main"
+mobeditor = "mobeditor.server:main"
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]

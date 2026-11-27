@@ -5,11 +5,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from reelcraft import analysis
-from reelcraft.analysis.faces import focus_for_range
-from reelcraft.edl import Clip
-from reelcraft.ffmpeg import ProbeInfo
-from reelcraft.render import _centre_on, _reframe
+from mobeditor import analysis
+from mobeditor.analysis.faces import focus_for_range
+from mobeditor.edl import Clip
+from mobeditor.ffmpeg import ProbeInfo
+from mobeditor.render import _centre_on, _reframe
 
 SRC = ProbeInfo(duration=10, width=1920, height=1080, fps=30, rotation=0, has_video=True, has_audio=True, sample_rate=48000)
 

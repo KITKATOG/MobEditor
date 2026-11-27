@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="MobEditor: edit videos from a chat on your phone">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14112b"/>
+      <stop offset="0.55" stop-color="#2a1a5e"/>
+      <stop offset="1" stop-color="#5b1f57"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b7cff"/>
+      <stop offset="1" stop-color="#ff7ab6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+
+  <!-- film strip -->
+  <g opacity="0.9" transform="translate(905 46)">
+    <rect width="300" height="228" rx="18" fill="#0d0b1d" stroke="#3b3270" stroke-width="2"/>
+    <g fill="#2b2457">
+      <rect x="14" y="14" width="14" height="10" rx="2"/><rect x="14" y="44" width="14" height="10" rx="2"/>
+      <rect x="14" y="74" width="14" height="10" rx="2"/><rect x="14" y="104" width="14" height="10" rx="2"/>
+      <rect x="14" y="134" width="14" height="10" rx="2"/><rect x="14" y="164" width="14" height="10" rx="2"/>
+      <rect x="14" y="194" width="14" height="10" rx="2"/>
+      <rect x="272" y="14" width="14" height="10" rx="2"/><rect x="272" y="44" width="14" height="10" rx="2"/>
+      <rect x="272" y="74" width="14" height="10" rx="2"/><rect x="272" y="104" width="14" height="10" rx="2"/>
+      <rect x="272" y="134" width="14" height="10" rx="2"/><rect x="272" y="164" width="14" height="10" rx="2"/>
+      <rect x="272" y="194" width="14" height="10" rx="2"/>
+    </g>
+    <rect x="42" y="16" width="70" height="196" rx="8" fill="#f2c94c" opacity="0.85"/>
+    <rect x="118" y="16" width="70" height="196" rx="8" fill="#8b7cff" opacity="0.85"/>
+    <rect x="194" y="16" width="70" height="196" rx="8" fill="#9a9a9a" opacity="0.85"/>
+    <path d="M60 170 L96 150 L60 130 Z" fill="#14112b" opacity="0.6"/>
+    <rect x="42" y="16" width="222" height="196" rx="8" fill="none" stroke="url(#accent)" stroke-width="3"/>
+  </g>
+
+  <text x="64" y="128" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="76" font-weight="800" fill="#ffffff">Mob<tspan fill="url(#accent)">Editor</tspan></text>
+  <text x="66" y="178" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="27" fill="#d9d4ff">Edit videos from a chat on your phone.</text>
+  <text x="66" y="214" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="20" fill="#a9a2d6">An MCP server for Claude &amp; ChatGPT that cuts, grades and captions your clips.</text>
+
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="600" fill="#ffffff">
+    <rect x="66" y="242" width="196" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="164" y="264" text-anchor="middle">Edit like a reference</text>
+    <rect x="274" y="242" width="164" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="356" y="264" text-anchor="middle">Beat-synced cuts</text>
+    <rect x="450" y="242" width="140" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="520" y="264" text-anchor="middle">Auto captions</text>
+    <rect x="602" y="242" width="154" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="679" y="264" text-anchor="middle">Self-reviewing</text>
+  </g>
+</svg>

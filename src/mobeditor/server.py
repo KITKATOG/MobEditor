@@ -20,7 +20,7 @@ from .service import Editor
 from .web import register_routes
 
 INSTRUCTIONS = """\
-Reelcraft is a professional video editor. Users are usually on a phone.
+MobEditor is a professional video editor. Users are usually on a phone.
 
 Workflow:
 1. create_upload_link -> send the user the upload_url. Wait until they say they're done, then check_upload.
@@ -68,7 +68,7 @@ def _friendly(fn: F) -> F:
 
 def build_server(settings: Settings | None = None) -> tuple[MCPServer, Editor]:
     editor = Editor(settings)
-    mcp = MCPServer(name="reelcraft", title="Reelcraft video editor", instructions=INSTRUCTIONS, version="0.1.0")
+    mcp = MCPServer(name="mobeditor", title="MobEditor video editor", instructions=INSTRUCTIONS, version="0.1.0")
 
     @mcp.tool(annotations=WRITE)
     @_friendly
@@ -92,7 +92,7 @@ def build_server(settings: Settings | None = None) -> tuple[MCPServer, Editor]:
         Returns a job; when done, its result has the media_id."""
         return _js(editor.import_from_url(url))
 
-    if os.environ.get("REELCRAFT_ALLOW_LOCAL_FILES") == "1":
+    if os.environ.get("MOBEDITOR_ALLOW_LOCAL_FILES") == "1":
         @mcp.tool(annotations=WRITE)
         @_friendly
         def add_local_file(path: str) -> str:
@@ -249,7 +249,7 @@ def build_app(settings: Settings | None = None):
 
     settings = settings or Settings()
     mcp, editor = build_server(settings)
-    secret = os.environ.get("REELCRAFT_MCP_SECRET", "")
+    secret = os.environ.get("MOBEDITOR_MCP_SECRET", "")
     public_host = urlparse(settings.public_base_url).netloc
     hosts = ["127.0.0.1:*", "localhost:*", "127.0.0.1", "localhost"]
     if public_host and public_host not in hosts:
@@ -267,7 +267,7 @@ def build_app(settings: Settings | None = None):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Reelcraft MCP video editor")
+    parser = argparse.ArgumentParser(description="MobEditor MCP video editor")
     parser.add_argument("--stdio", action="store_true", help="Run over stdio (local MCP clients) instead of HTTP")
     args = parser.parse_args()
     settings = Settings()
@@ -290,9 +290,9 @@ def main() -> None:
                     print(f"cleanup failed: {exc}")
                 time.sleep(3600)
 
-        threading.Thread(target=janitor, name="reelcraft-cleanup", daemon=True).start()
-    secret = os.environ.get("REELCRAFT_MCP_SECRET", "")
-    print(f"Reelcraft MCP endpoint: {settings.public_base_url}/mcp{'/' + secret if secret else ''}")
+        threading.Thread(target=janitor, name="mobeditor-cleanup", daemon=True).start()
+    secret = os.environ.get("MOBEDITOR_MCP_SECRET", "")
+    print(f"MobEditor MCP endpoint: {settings.public_base_url}/mcp{'/' + secret if secret else ''}")
     uvicorn.run(app, host=settings.host, port=settings.port, log_level="info")
 
 
